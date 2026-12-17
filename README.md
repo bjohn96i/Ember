@@ -64,3 +64,23 @@ extras/playnite-sounds/  sounds for the Playnite Sounds add-on
 
 - Design spec: https://claude.ai/artifact/S4KnHXbhL85ijutJY4S6kg
 - Interactive prototype and mockups: https://claude.ai/artifact/8EN82yeD2T6HiWWsTPyecz
+
+## Setting up the blades
+
+The blades on the right edge are Playnite **filter presets**. In Desktop mode:
+
+1. Filter the library the way you want (for example, installed games only), then save it as a preset from the filter panel. Make one per blade: *Home*, *Library*, *Installed*, *Collections*.
+2. Open each preset's settings and turn on **Show in Fullscreen mode**.
+3. In Fullscreen, **LB / RB** (or F2 / F3) moves between blades.
+
+No visible presets means no blades.
+
+## Game music
+
+Playnite can't play per-game music by itself. Ember uses the **Playnite Sounds** add-on:
+
+1. Desktop mode → Add-ons → Browse → install **Playnite Sounds**, then restart.
+2. Add-on settings: turn on music in Fullscreen and set the music type to **Game**.
+3. Select your games → right-click → Extensions → Playnite Sounds → **Download music** (or drop an MP3 into the game's music folder).
+4. Optional: copy `theme/audio/background.mp3` into Playnite Sounds' default music folder so games without a track get Ember's ambient pad.
+5. Turn off Playnite's own background music (Fullscreen settings → Audio) so two tracks don't overlap.

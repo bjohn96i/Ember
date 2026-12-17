@@ -1,32 +1,54 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Ember blades (v0.1): filter presets as quiet monospace tabs; the active one turns brass with a hairline under it -->
+    <!--
+        Ember blades: each filter preset is a tall frosted strip on the right edge, its name running
+        bottom to top. The active blade turns brass with a glowing edge. LB / RB move between them.
+    -->
     <Style x:Key="ItemFilterQuickPreset" TargetType="CheckBoxEx">
-        <Setter Property="Background" Value="Transparent" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
-        <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="Foreground" Value="{DynamicResource EmberTextQuietBrush}" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="Foreground" Value="{DynamicResource EmberTextSecondaryBrush}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="CheckBoxEx">
-                    <Border Background="{TemplateBinding Background}" Margin="0,0,30,0">
-                        <StackPanel>
-                            <TextBlock x:Name="TextContent" Text="{Binding Name}"
-                                       Style="{DynamicResource EmberLabelStyle}" FontSize="15"
-                                       Foreground="{TemplateBinding Foreground}" />
-                            <Rectangle x:Name="ActiveLine" Height="1" Margin="0,8,0,0"
-                                       Fill="{DynamicResource EmberBrassBrush}" Visibility="Hidden" />
-                        </StackPanel>
-                    </Border>
+                    <Grid Width="64">
+                        <Border x:Name="Strip" Background="#D107080B" BorderThickness="1,0,0,0"
+                                BorderBrush="#29ECE9E2" />
+                        <Border x:Name="ActiveWash" Opacity="0">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                    <GradientStop Color="#33D8B878" Offset="0" />
+                                    <GradientStop Color="#00D8B878" Offset="1" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                        </Border>
+                        <Rectangle x:Name="ActiveEdge" Width="2" HorizontalAlignment="Left" Opacity="0"
+                                   Fill="{DynamicResource EmberBrassBrush}">
+                            <Rectangle.Effect>
+                                <DropShadowEffect Color="#D8B878" BlurRadius="18" ShadowDepth="0" Opacity="0.9" />
+                            </Rectangle.Effect>
+                        </Rectangle>
+                        <TextBlock x:Name="Label" Text="{Binding Name}"
+                                   Style="{DynamicResource EmberLabelStyle}" FontSize="17"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                                   Margin="0,0,0,64" TextTrimming="CharacterEllipsis" MaxWidth="700">
+                            <TextBlock.LayoutTransform>
+                                <RotateTransform Angle="-90" />
+                            </TextBlock.LayoutTransform>
+                        </TextBlock>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter Property="Foreground" Value="{DynamicResource EmberBrassBrush}" />
-                            <Setter Property="Visibility" Value="Visible" TargetName="ActiveLine" />
+                            <Setter Property="Opacity" Value="1" TargetName="ActiveEdge" />
+                            <Setter Property="Opacity" Value="1" TargetName="ActiveWash" />
                         </Trigger>
                         <Trigger Property="IsFocused" Value="True">
                             <Setter Property="Foreground" Value="{DynamicResource EmberTextBrush}" />
+                            <Setter Property="Background" Value="#E614161B" TargetName="Strip" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -41,7 +63,7 @@
                 <ControlTemplate TargetType="{x:Type FilterPresetSelector}">
                     <ItemsControlEx x:Name="PART_ItemsFilterPresets" Focusable="False"
                                     KeyboardNavigation.DirectionalNavigation="Once"
-                                    HorizontalLayout="True">
+                                    HorizontalLayout="True" VerticalAlignment="Stretch">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <StackPanel Orientation="Horizontal" />
@@ -49,12 +71,7 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.Template>
                             <ControlTemplate>
-                                <ScrollViewer Focusable="False"
-                                              HorizontalScrollBarVisibility="Hidden"
-                                              VerticalScrollBarVisibility="Disabled"
-                                              CanContentScroll="True">
-                                    <ItemsPresenter />
-                                </ScrollViewer>
+                                <ItemsPresenter VerticalAlignment="Stretch" />
                             </ControlTemplate>
                         </ItemsControl.Template>
                     </ItemsControlEx>

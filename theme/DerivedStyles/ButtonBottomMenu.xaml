@@ -26,4 +26,42 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <!-- Hero pills (Play / Details). Not focusable: A and X still trigger them from anywhere. -->
+    <Style x:Key="EmberHeroButton" TargetType="ButtonEx">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="#73ECE9E2" />
+        <Setter Property="Foreground" Value="{DynamicResource EmberTextBrush}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Margin" Value="0,0,14,0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonEx">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1" CornerRadius="3" Height="54" Padding="16,0,28,0">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <ContentControl ContentTemplate="{TemplateBinding InputHint}" Height="28"
+                                            VerticalAlignment="Center" Margin="0,0,12,0" Focusable="False" />
+                            <TextBlock FontFamily="{DynamicResource EmberSans}" FontSize="20" FontWeight="SemiBold"
+                                       Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center">
+                                <ContentPresenter />
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="EmberHeroButtonPrimary" TargetType="ButtonEx" BasedOn="{StaticResource EmberHeroButton}">
+        <Setter Property="Background" Value="{DynamicResource EmberTextBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource EmberTextBrush}" />
+        <Setter Property="Foreground" Value="#FF07080B" />
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect Color="#ECE9E2" BlurRadius="24" ShadowDepth="0" Opacity="0.18" />
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>
