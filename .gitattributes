@@ -1,0 +1,8 @@
+*.xaml text eol=crlf
+*.ps1 text eol=crlf
+*.yaml text eol=crlf
+*.wav binary
+*.mp3 binary
+*.mp4 binary
+*.png binary
+*.ico binary
