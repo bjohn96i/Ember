@@ -65,6 +65,15 @@ extras/playnite-sounds/  sounds for the Playnite Sounds add-on
 - Design spec: https://claude.ai/artifact/S4KnHXbhL85ijutJY4S6kg
 - Interactive prototype and mockups: https://claude.ai/artifact/8EN82yeD2T6HiWWsTPyecz
 
+## Wide tiles
+
+Ember's game row uses wide 16:9 cards showing each game's background art, falling back to the box cover. Playnite sizes the tiles from one global setting, so set it once:
+
+1. Desktop mode → Settings → Appearance → Layout → **Cover art aspect ratio** → **16:9**. Desktop's grid view uses this setting too.
+2. Fullscreen settings → Layout → **Rows: 1**.
+
+For sharp art, install the **SteamGridDB** add-on and download backgrounds for your library.
+
 ## Setting up the blades
 
 The blades on the right edge are Playnite **filter presets**. In Desktop mode:

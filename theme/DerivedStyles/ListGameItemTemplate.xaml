@@ -4,23 +4,31 @@
                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                     mc:Ignorable="d">
 
-    <!-- Ember tile: just the art. The title lives in the hero above the row. -->
+    <!-- Ember tile: wide 16:9 art (set Playnite's cover aspect ratio to 16:9). The title lives in the hero above the row. -->
     <Style x:Key="ListGameItemTemplate" TargetType="{x:Type GameListItem}">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type GameListItem}">
-                    <Grid Background="#FF14161B">
+                    <Grid Background="#FF14161B" ClipToBounds="True">
+                        <!-- Fallback: the box cover, cropped to fill -->
                         <Image x:Name="PART_ImageCover"
-                               RenderOptions.BitmapScalingMode="Fant" StretchDirection="Both"
+                               RenderOptions.BitmapScalingMode="HighQuality"
                                VerticalAlignment="Center" HorizontalAlignment="Center"
-                               Stretch="{Settings CoverArtStretch}" />
+                               Stretch="UniformToFill" />
+                        <!-- Preferred: the game's wide background art. Empty when a game has none, so the cover shows through. -->
+                        <Image Source="{Binding DisplayBackgroundImageObject, IsAsync=True}"
+                               RenderOptions.BitmapScalingMode="HighQuality"
+                               VerticalAlignment="Center" HorizontalAlignment="Center"
+                               Stretch="UniformToFill" />
+                        <!-- A faint inner keyline keeps bright art from bleeding into the dark UI -->
+                        <Border BorderBrush="#1FFFFFFF" BorderThickness="1" IsHitTestVisible="False" />
                         <Border Background="#B3050608" x:Name="BorderDarken" Visibility="Collapsed" />
                         <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis"
                                    Visibility="{Settings Fullscreen.ShowGameTitles}"
                                    Style="{DynamicResource TextBlockBaseStyle}"
-                                   FontSize="{DynamicResource FontSizeSmall}"
+                                   FontSize="15" FontWeight="SemiBold"
                                    HorizontalAlignment="Stretch" VerticalAlignment="Bottom"
-                                   Padding="12,8,12,10">
+                                   Padding="12,22,12,9">
                             <TextBlock.Background>
                                 <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
                                     <GradientStop Color="#00050608" Offset="0" />

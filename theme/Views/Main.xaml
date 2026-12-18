@@ -20,6 +20,35 @@
                           d:DataContext="{x:Static DesignMainViewModel.DesignIntance}">
 
                         <Grid x:Name="PART_ViewHost" Background="{DynamicResource MainBackgourndBrush}">
+
+
+                            <!-- Full-bleed art for the selected game -->
+                            <FadeImage x:Name="PART_ImageBackground"
+                                       HorizontalAlignment="Center" VerticalAlignment="Top" />
+
+                            <!-- Legibility: dark fade over the left 64% and the bottom of the art -->
+                            <Rectangle IsHitTestVisible="False">
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                        <GradientStop Color="#EB07080B" Offset="0" />
+                                        <GradientStop Color="#8C07080B" Offset="0.38" />
+                                        <GradientStop Color="#0007080B" Offset="0.64" />
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <Rectangle IsHitTestVisible="False">
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                                        <GradientStop Color="#0007080B" Offset="0.42" />
+                                        <GradientStop Color="#F207080B" Offset="0.84" />
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+
+                            <!-- Everything else is laid out on a fixed 1920x1080 stage and scaled to the screen,
+                                 so proportions match the design at 1080p, 1440p and 4K alike. -->
+                            <Viewbox Stretch="Uniform">
+                            <Grid Width="1920" Height="1080">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="*" />
@@ -30,29 +59,6 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-
-                            <!-- Full-bleed art for the selected game -->
-                            <FadeImage x:Name="PART_ImageBackground" Grid.RowSpan="4" Grid.ColumnSpan="2"
-                                       HorizontalAlignment="Center" VerticalAlignment="Top" />
-
-                            <!-- Legibility: dark fade over the left 64% and the bottom of the art -->
-                            <Rectangle Grid.RowSpan="4" Grid.ColumnSpan="2" IsHitTestVisible="False">
-                                <Rectangle.Fill>
-                                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
-                                        <GradientStop Color="#EB07080B" Offset="0" />
-                                        <GradientStop Color="#8C07080B" Offset="0.38" />
-                                        <GradientStop Color="#0007080B" Offset="0.64" />
-                                    </LinearGradientBrush>
-                                </Rectangle.Fill>
-                            </Rectangle>
-                            <Rectangle Grid.Row="1" Grid.RowSpan="3" Grid.ColumnSpan="2" IsHitTestVisible="False">
-                                <Rectangle.Fill>
-                                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
-                                        <GradientStop Color="#0007080B" Offset="0.35" />
-                                        <GradientStop Color="#F207080B" Offset="0.82" />
-                                    </LinearGradientBrush>
-                                </Rectangle.Fill>
-                            </Rectangle>
 
                             <!-- ===== Top bar ===== -->
                             <Border Grid.Row="0" Margin="72,44,72,0" Padding="0,0,0,18"
@@ -158,18 +164,18 @@
                             </Border>
 
                             <!-- ===== Hero: the selected game ===== -->
-                            <StackPanel Grid.Row="1" Margin="72,0,72,36" VerticalAlignment="Bottom" MaxWidth="1300"
+                            <StackPanel Grid.Row="1" Margin="72,0,72,28" VerticalAlignment="Bottom" MaxWidth="1100"
                                         HorizontalAlignment="Left">
                                 <TextBlock Text="{Binding SelectedGame.LibraryPlugin.Name}"
                                            Style="{DynamicResource EmberLabelStyle}"
                                            Foreground="{DynamicResource EmberBrassBrush}" Margin="0,0,0,18" />
                                 <TextBlock Text="{Binding SelectedGame.DisplayName}"
                                            Style="{DynamicResource TextBlockBaseStyle}"
-                                           FontSize="112" FontWeight="SemiBold"
+                                           FontSize="84" FontWeight="SemiBold"
                                            TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
-                                           LineStackingStrategy="BlockLineHeight" LineHeight="104"
-                                           MaxHeight="216" />
-                                <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+                                           LineStackingStrategy="BlockLineHeight" LineHeight="80"
+                                           MaxHeight="164" />
+                                <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
                                     <TextBlock Text="PLAYED  " Style="{DynamicResource EmberLabelStyle}" Foreground="{DynamicResource EmberTextQuietBrush}" />
                                     <TextBlock Style="{DynamicResource EmberLabelStyle}"
                                                Text="{Binding SelectedGame.Playtime, Converter={StaticResource PlayTimeToStringConverter}, TargetNullValue='—', FallbackValue='—'}" />
@@ -184,7 +190,7 @@
                                                Text="{Binding SelectedGame.CompletionStatus.Name, TargetNullValue='', FallbackValue=''}" />
                                 </StackPanel>
                                 <!-- Hero actions: Playnite shows Play or Install itself -->
-                                <StackPanel Orientation="Horizontal" Margin="0,30,0,0">
+                                <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
                                     <ButtonEx x:Name="PART_ButtonInstall" Style="{DynamicResource EmberHeroButtonPrimary}"
                                               Content="{DynamicResource LOCInstallGame}" />
                                     <ButtonEx x:Name="PART_ButtonPlay" Style="{DynamicResource EmberHeroButtonPrimary}"
@@ -207,7 +213,7 @@
                                                Style="{DynamicResource EmberLabelStyle}" FontSize="14" />
                                 </Border>
 
-                                <DockPanel Grid.Row="1" Height="330">
+                                <DockPanel Grid.Row="1" Height="260">
                                     <Filters x:Name="PART_ElemFilters" DockPanel.Dock="Left" Focusable="False" />
                                     <FiltersAdditional x:Name="PART_ElemFiltersAdditional" DockPanel.Dock="Left" Focusable="False" />
                                     <ContentControl x:Name="PART_ContentFilterItems" DockPanel.Dock="Left" Focusable="False" />
@@ -276,6 +282,8 @@
                                                     Height="30" Width="30" VerticalAlignment="Center" />
                                 </StackPanel>
                             </Grid>
+                            </Grid>
+                            </Viewbox>
                         </Grid>
 
                         <GameDetails x:Name="PART_ElemGameDetails"
